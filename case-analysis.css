@@ -1,0 +1,243 @@
+/* ============================================
+   GLOBAL VARIABLES (FIXED)
+============================================ */
+:root {
+  --cyan: #00f5ff;
+  --cyan-mid: #00c3cc;
+  --cyan-dim: rgba(0,245,255,0.08);
+
+  --green: #00ff88;
+  --green-dim: rgba(0,255,136,0.08);
+
+  --warn: #ff4d6d;
+
+  --bg-main: #050b16;
+  --bg-card: rgba(0,0,0,0.45);
+
+  --border: rgba(0,255,255,0.15);
+  --border-med: rgba(0,255,255,0.3);
+
+  --text-main: #ffffff;
+  --text-sub: rgba(255,255,255,0.7);
+  --text-dim: rgba(255,255,255,0.4);
+
+  --radius-md: 10px;
+  --radius-sm: 6px;
+
+  --font-head: 'Orbitron', sans-serif;
+  --font-mono: monospace;
+
+  --transition: all 0.3s ease;
+  --cyan-glow: 0 0 12px #00f5ff;
+}
+
+/* ============================================
+   BASE
+============================================ */
+body {
+  margin:0;
+  background:var(--bg-main);
+  color:var(--text-main);
+  font-family:var(--font-head);
+}
+
+/* ============================================
+   LAYOUT
+============================================ */
+.analysis-layout {
+  display:grid;
+  grid-template-columns:360px 1fr;
+  gap:22px;
+  padding:0 40px 80px;
+}
+
+/* ============================================
+   PANEL
+============================================ */
+.console-panel {
+  position:sticky;
+  top:20px;
+}
+
+/* ============================================
+   AI BADGE
+============================================ */
+.ai-online-badge {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 20px;
+  background:var(--green-dim);
+  border:1px solid var(--green);
+  border-radius:var(--radius-md);
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+/* ============================================
+   RANGE SLIDER (WEBKIT FIX)
+============================================ */
+.severity-wrap input[type=range] {
+  width:100%;
+  height:4px;
+  background:var(--border-med);
+  border-radius:2px;
+
+  -webkit-appearance:none;
+  appearance:none;
+}
+
+.severity-wrap input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  appearance:none;
+
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 10px var(--cyan);
+}
+
+/* ============================================
+   AI SCAN
+============================================ */
+.ai-scan-block {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:40px;
+}
+
+.ai-scan-ring {
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  border-top:2px solid var(--cyan);
+  animation:spin 1s linear infinite;
+}
+
+/* ============================================
+   STATS
+============================================ */
+.result-stats-row {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.result-stat-card {
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:var(--radius-md);
+  animation:fadeUp 0.5s ease;
+}
+
+.rsc-val {
+  font-size:28px;
+  font-weight:bold;
+}
+
+.rsc-val.accent {
+  color:var(--cyan);
+}
+
+/* ============================================
+   MESSAGE
+============================================ */
+.ai-msg-body {
+  color:var(--text-sub);
+  line-height:1.6;
+}
+
+.ai-pulse-dot {
+  width:8px;
+  height:8px;
+  background:var(--cyan);
+  border-radius:50%;
+  animation:blink 1.5s infinite;
+}
+
+/* ============================================
+   MATCHED LIST
+============================================ */
+.matched-item {
+  display:flex;
+  align-items:center;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  margin-bottom:8px;
+  transition:var(--transition);
+}
+
+.matched-item:hover {
+  background:var(--cyan-dim);
+  border-color:var(--border-med);
+}
+
+/* ============================================
+   BOOT SCREEN
+============================================ */
+#bootOverlay {
+  position:fixed;
+  inset:0;
+  background:#020810;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.boot-logo {
+  font-size:30px;
+  color:var(--cyan);
+  text-shadow:var(--cyan-glow);
+  animation:fadePulse 1.5s infinite alternate;
+}
+
+.boot-bar-wrap {
+  width:300px;
+  height:3px;
+  background:rgba(0,245,255,0.1);
+}
+
+.boot-bar-fill {
+  height:100%;
+  width:0;
+  background:var(--cyan);
+  transition:width 0.4s;
+}
+
+/* ============================================
+   ANIMATIONS (FIXED)
+============================================ */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(15px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@keyframes fadePulse {
+  from { opacity:1; }
+  to { opacity:0.5; }
+}
+
+@keyframes blink {
+  0%,100% { opacity:1; }
+  50% { opacity:0.2; }
+}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media(max-width:1000px){
+  .analysis-layout {
+    grid-template-columns:1fr;
+  }
+}

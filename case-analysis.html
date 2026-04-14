@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JusticeFlowX — AI Case Analysis</title>
+
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="case-analysis.css">
+</head>
+
+<body>
+
+<div class="scanline-overlay"></div>
+<div class="noise-overlay"></div>
+<canvas id="hexCanvas"></canvas>
+<div class="data-streams" id="dataStreams"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-left">
+    <div class="logo-wrapper" style="position:relative">
+      <div class="logo" style="background:var(--cyan-dim);display:flex;align-items:center;justify-content:center;font-size:20px;">⚖</div>
+      <div class="logo-ping"></div>
+    </div>
+    <div class="brand-block" style="display:flex;flex-direction:column;gap:1px">
+      <span class="brand">JusticeFlowX</span>
+      <span class="brand-sub">Verification System v2.4</span>
+    </div>
+  </div>
+
+  <div class="nav-center">
+    <a href="index.html" class="nav-link">Dashboard</a>
+    <a href="criminal.html" class="nav-link">Criminal DB</a>
+    <a href="case.html" class="nav-link">Case Control</a>
+    <a href="evidence.html" class="nav-link">Evidence</a>
+  </div>
+
+  <div class="nav-right">
+    <span id="clockDisplay">00:00:00</span>
+    <button id="menuBtn">⋮</button>
+    <div id="menuDropdown" class="dropdown">
+      <a href="#" id="logoutBtn">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<div class="page-title-block">
+  <h1>Case Analysis</h1>
+</div>
+
+<!-- MAIN -->
+<div class="analysis-layout">
+
+  <!-- INPUT -->
+  <div class="console-panel">
+
+    <label>Crime Type</label>
+    <select id="crimeType">
+      <option value="">Select</option>
+      <option value="theft">Theft</option>
+      <option value="robbery">Robbery</option>
+      <option value="assault">Assault</option>
+      <option value="murder">Murder</option>
+      <option value="kidnapping">Kidnapping</option>
+      <option value="cyber_fraud">Cyber Fraud</option>
+      <option value="identity_theft">Identity Theft</option>
+      <option value="hacking">Hacking</option>
+      <option value="extortion">Extortion</option>
+      <option value="trafficking">Trafficking</option>
+      <option value="terrorism">Terrorism</option>
+      <option value="corruption">Corruption</option>
+    </select>
+
+    <label>Severity</label>
+    <input type="range" id="severitySlider" min="1" max="10" value="5">
+    <input type="number" id="severity" min="1" max="10" value="5">
+
+    <!-- ✅ FIXED BUTTON (NO onclick) -->
+    <button id="analyzeBtn">Run Analysis</button>
+
+  </div>
+
+  <!-- OUTPUT -->
+  <div class="output-area">
+
+    <div id="aiScanBlock" style="display:none">
+      <div id="aiScanText">Scanning...</div>
+    </div>
+
+    <div id="resultsArea" style="display:none">
+
+      <p>Cases Found: <span id="casesFound">0</span></p>
+      <p>Conviction: <span id="convictionRate">0%</span></p>
+      <div style="background:#333;height:10px;">
+        <div id="convictionBar" style="height:10px;width:0%;background:cyan;"></div>
+      </div>
+
+      <p>Failure Risk: <span id="failureRisk"></span></p>
+
+      <div id="aiMsg"></div>
+
+      <p>IPC: <span id="ipc"></span></p>
+      <p>Level: <span id="level"></span></p>
+      <p>Bail: <span id="bail"></span></p>
+      <p>Action: <span id="recAction"></span></p>
+
+      <div id="matchedCriminals" style="display:none">
+        <h3>Matched Criminals</h3>
+        <div id="matchedList"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- TERMINAL -->
+<div id="terminalBody"></div>
+
+<!-- ✅ CORRECT SCRIPT ORDER -->
+<script src="database.js"></script>
+<script src="shared.js"></script>
+<script src="case-analysis.js"></script>
+
+</body>
+</html>
